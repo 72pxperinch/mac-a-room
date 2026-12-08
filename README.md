@@ -14,7 +14,9 @@ You tick what you want gone and mac-a-room moves it to the Trash. Nothing is del
 
 ## The app
 
-**`dist/mac-a-room.app`** is the finished app. It is a single file you can share with friends: no DMG and no installer.
+**[⬇ Download mac-a-room](https://github.com/72pxperinch/mac-a-room/releases/latest/download/mac-a-room.zip)** (macOS 13 or later). Double-click the zip, drag `mac-a-room.app` into Applications, and see [first open](SHARE-WITH-FRIENDS.md) if macOS asks you to confirm it. All versions are on the [Releases page](https://github.com/72pxperinch/mac-a-room/releases).
+
+If you build it yourself, **`dist/mac-a-room.app`** is the finished app. It is a single file you can share with friends: no DMG and no installer.
 
 - Runs on **macOS 13 Ventura or later**.
 - Runs on **Apple silicon and Intel** Macs (it is a universal app).
