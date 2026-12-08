@@ -1,8 +1,14 @@
 # Sharing mac-a-room with friends
 
-The only thing you send is **`mac-a-room.app`**, found in the `dist` folder.
+The easiest way is to send this link. It always downloads the newest version:
 
-## How to send it
+**<https://github.com/72pxperinch/mac-a-room/releases/latest/download/mac-a-room.zip>**
+
+Your friend opens it, double-clicks the downloaded `mac-a-room.zip` to get `mac-a-room.app`, and drags it into Applications.
+
+## Other ways to send it
+
+If you'd rather send the app itself, it's `mac-a-room.app` in the `dist` folder.
 
 - **AirDrop (easiest):**
   1. Right-click `mac-a-room.app` and choose **Share › AirDrop**.
@@ -44,8 +50,10 @@ xattr -dr com.apple.quarantine /Applications/mac-a-room.app
 
 > Here's **mac-a-room**, a little app that shows what's filling up your Mac and cleans it up safely. It works completely offline. It only ever moves things to the Trash, so you can put them back.
 >
+> **Download:** https://github.com/72pxperinch/mac-a-room/releases/latest/download/mac-a-room.zip
+>
 > **First time opening it:**
-> 1. Drag mac-a-room into Applications and double-click it.
+> 1. Double-click the downloaded zip, then drag mac-a-room into Applications and double-click it.
 > 2. On macOS 15 or newer, macOS will say it can't verify the app. Click **Done**, go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
 > 3. On macOS 13 or 14, right-click mac-a-room and choose **Open** instead.
 >
@@ -59,6 +67,6 @@ xattr -dr com.apple.quarantine /Applications/mac-a-room.app
 
 ## Good to know
 
-- mac-a-room never connects to the internet, so it can't phone home or update itself. To give friends a newer version, just send the new `mac-a-room.app` again.
+- mac-a-room never connects to the internet, so it can't phone home or update itself. To give friends a newer version, publish a new GitHub release with the zip named `mac-a-room.zip`; the same link then downloads it. Or send the new `mac-a-room.app` again.
 - After a new version, macOS may ask for permissions again. That's normal for apps outside the App Store.
 - Renaming `mac-a-room.app` is fine. Don't change anything inside it, or macOS will refuse to open it.
