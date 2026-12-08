@@ -120,12 +120,12 @@ enum Explainer {
         }
         if node.isRoot {
             return Explanation(title: "Scanned folder",
-                               reason: "Everything Roomy measured in this scan.",
+                               reason: "Everything mac-a-room measured in this scan.",
                                consequence: "Pick something inside it to see what it is and whether it's safe to remove.",
                                tip: nil, category: .keep, inherited: false)
         }
         return Explanation(title: "Not recognised",
-                           reason: "Roomy doesn't know what this is, so it suggests keeping it.",
+                           reason: "mac-a-room doesn't know what this is, so it suggests keeping it.",
                            consequence: "Look inside before removing anything. Items you remove go to the Trash, so you can put them back.",
                            tip: nil, category: .keep, inherited: false)
     }

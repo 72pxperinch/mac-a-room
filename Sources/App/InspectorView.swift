@@ -41,7 +41,7 @@ struct InspectorContent: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if node.flags.contains(.unreadable) {
-                    Label("Roomy wasn't allowed to look inside.", systemImage: "lock")
+                    Label("mac-a-room wasn't allowed to look inside.", systemImage: "lock")
                         .font(.caption)
                         .foregroundStyle(Theme.color(.review))
                 } else if node.flags.contains(.partial) {
@@ -163,7 +163,7 @@ struct ExplanationBox: View {
             }
             Text(explanation.title).font(.subheadline.weight(.semibold))
             if explanation.inherited {
-                Text("This is inside something Roomy recognises.")
+                Text("This is inside something mac-a-room recognises.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

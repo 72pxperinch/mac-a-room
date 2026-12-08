@@ -115,7 +115,7 @@ final class DiskScanner {
                 self.workerLoop()
                 group.leave()
             }
-            thread.name = "Roomy scanner \(index + 1)"
+            thread.name = "mac-a-room scanner \(index + 1)"
             thread.qualityOfService = .userInitiated
             thread.stackSize = 1 << 20
             thread.start()

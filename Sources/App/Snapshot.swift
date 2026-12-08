@@ -80,7 +80,7 @@ enum SnapshotRunner {
         window.isReleasedWhenClosed = false
         window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         window.backgroundColor = .windowBackgroundColor
-        window.title = "Roomy"
+        window.title = "mac-a-room"
         window.contentView = hosting
         window.setFrameOrigin(NSPoint(x: -30_000, y: -30_000))
         window.orderFrontRegardless()
@@ -137,7 +137,7 @@ enum SnapshotRunner {
             }
         }
 
-        let fixture = scratch + "/roomy-selftest"
+        let fixture = scratch + "/mac-a-room-selftest"
         try? fm.removeItem(atPath: fixture)
         try? fm.createDirectory(atPath: fixture + "/inner", withIntermediateDirectories: true)
         fm.createFile(atPath: fixture + "/big-download.bin", contents: Data(repeating: 0xAB, count: 6_000_000))

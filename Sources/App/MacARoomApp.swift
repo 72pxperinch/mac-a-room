@@ -2,18 +2,18 @@ import SwiftUI
 import AppKit
 
 @main
-struct RoomyApp: App {
+struct MacARoomApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel()
 
     var body: some Scene {
-        Window("Roomy", id: "main") {
+        Window("mac-a-room", id: "main") {
             ContentView()
                 .environmentObject(model)
                 .frame(minWidth: 1000, minHeight: 660)
         }
         .defaultSize(width: 1240, height: 820)
-        .commands { RoomyCommands(model: model) }
+        .commands { MacARoomCommands(model: model) }
     }
 }
 
@@ -39,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { !automating }
 }
 
-struct RoomyCommands: Commands {
+struct MacARoomCommands: Commands {
     @ObservedObject var model: AppModel
 
     var body: some Commands {

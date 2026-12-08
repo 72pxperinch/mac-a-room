@@ -54,7 +54,7 @@ struct ResultsSheet: View {
     }
 
     private func subtitle(_ session: TrashSession) -> String {
-        if session.moved.isEmpty { return "macOS didn't allow Roomy to move these items. Details are below." }
+        if session.moved.isEmpty { return "macOS didn't allow mac-a-room to move these items. Details are below." }
         if case .finished = model.emptyState {
             return "\(Fmt.bytes(session.movedBytes)) went to the Trash, and the Trash has been emptied."
         }

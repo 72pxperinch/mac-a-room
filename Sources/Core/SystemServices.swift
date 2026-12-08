@@ -32,7 +32,7 @@ struct VolumeStatus: Equatable, Codable {
 // MARK: - Privacy permissions
 
 enum Permissions {
-    /// True when Roomy can read folders that macOS keeps private
+    /// True when mac-a-room can read folders that macOS keeps private
     /// (Mail, Messages, Safari, the Trash…). There is no prompt for this;
     /// the user turns it on in System Settings.
     static func hasFullDiskAccess() -> Bool {
@@ -61,7 +61,7 @@ enum Permissions {
     }
 }
 
-// MARK: - Things Roomy never moves to the Trash
+// MARK: - Things mac-a-room never moves to the Trash
 
 enum SafetyGuard {
     private static let protectedInHome = [
@@ -121,7 +121,7 @@ enum EmptyTrashResult {
 }
 
 enum TrashService {
-    static let permissionMessage = "macOS didn't allow this. Quit the app that uses it, or give Roomy Full Disk Access, then try again."
+    static let permissionMessage = "macOS didn't allow this. Quit the app that uses it, or give mac-a-room Full Disk Access, then try again."
 
     /// Moves each item to the Trash. Nothing is deleted permanently.
     static func moveToTrash(_ items: [(path: String, title: String, size: Int64)]) -> [TrashOutcome] {
@@ -130,7 +130,7 @@ enum TrashService {
                 TrashOutcome(path: item.path, title: item.title, size: item.size, trashedURL: url, error: error)
             }
             if SafetyGuard.isProtected(item.path) {
-                return outcome(nil, "Roomy protects this folder. Pick items inside it instead.")
+                return outcome(nil, "mac-a-room protects this folder. Pick items inside it instead.")
             }
             var info = stat()
             if lstat(item.path, &info) != 0 {
@@ -240,7 +240,7 @@ enum HistoryStore {
     static var fileURL: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support")
-        return base.appendingPathComponent("Roomy", isDirectory: true).appendingPathComponent("history.json")
+        return base.appendingPathComponent("mac-a-room", isDirectory: true).appendingPathComponent("history.json")
     }
 
     static func load() -> [HistoryEntry] {
@@ -262,7 +262,7 @@ enum HistoryStore {
 
 // MARK: - Installed apps
 
-/// Knows which apps are installed, so Roomy can name caches and spot data
+/// Knows which apps are installed, so mac-a-room can name caches and spot data
 /// left behind by apps you already deleted.
 final class AppInventory {
     static let shared = AppInventory()

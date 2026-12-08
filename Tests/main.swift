@@ -1,9 +1,9 @@
 import Foundation
 import Darwin
 
-// Self-tests for Roomy's engine. Build with:
-//   xcrun swiftc -O Sources/Core/*.swift Tests/main.swift -o build/roomy-tests
-// and run with a scratch folder:  build/roomy-tests <scratch-dir> [--real]
+// Self-tests for mac-a-room's engine. Build with:
+//   xcrun swiftc -O Sources/Core/*.swift Tests/main.swift -o build/mac-a-room-tests
+// and run with a scratch folder:  build/mac-a-room-tests <scratch-dir> [--real]
 
 var failures = 0
 
@@ -57,7 +57,7 @@ func checkInvariants(_ node: FileNode) -> Bool {
 
 let arguments = CommandLine.arguments
 guard arguments.count >= 2 else {
-    print("usage: roomy-tests <scratch-dir> [--real]")
+    print("usage: mac-a-room-tests <scratch-dir> [--real]")
     exit(2)
 }
 let scratch = arguments[1]
@@ -153,7 +153,7 @@ if runReal {
         let reference = duBytes(path)
         let duSeconds = Date().timeIntervalSince(duStart)
         let gap = reference > 0 ? Double(abs(scan.root.size - reference)) / Double(reference) * 100 : 0
-        print(String(format: "    %@: Roomy %@ in %.1fs (%d files) · du %@ in %.1fs · gap %.2f%%",
+        print(String(format: "    %@: mac-a-room %@ in %.1fs (%d files) · du %@ in %.1fs · gap %.2f%%",
                      path, Fmt.bytes(scan.root.size), seconds, scan.fileCount, Fmt.bytes(reference), duSeconds, gap))
         check(gap < 2.0, "\(path) matches du within 2%")
         check(checkInvariants(scan.root), "\(path) tree is consistent")
@@ -279,8 +279,8 @@ for path in [realHome + "/Library/Caches/com.spotify.client", realHome + "/Downl
 section("Move to Trash and put back")
 let victimFolder = scratch + "/trash-test"
 try? fm.createDirectory(atPath: victimFolder, withIntermediateDirectories: true)
-let victim = victimFolder + "/Roomy self-test \(UUID().uuidString.prefix(6)).txt"
-fm.createFile(atPath: victim, contents: Data("Roomy test file — safe to delete.".utf8))
+let victim = victimFolder + "/mac-a-room self-test \(UUID().uuidString.prefix(6)).txt"
+fm.createFile(atPath: victim, contents: Data("mac-a-room test file — safe to delete.".utf8))
 let outcomes = TrashService.moveToTrash([(path: victim, title: "test", size: 1)])
 check(outcomes.first?.succeeded == true, "file moves to the Trash (\(outcomes.first?.error ?? "ok"))")
 check(!fm.fileExists(atPath: victim), "original location is empty")
@@ -291,8 +291,8 @@ if restore.restored == 0, let trashed = outcomes.first?.trashedURL {
 }
 try? fm.removeItem(atPath: victimFolder)
 // A protected path that doesn't exist, so a guard bug could never touch real data.
-let protectedOutcome = TrashService.moveToTrash([(path: "/Volumes/Roomy-Nonexistent-Test-Disk", title: "disk", size: 0)])
-check(protectedOutcome.first?.error?.hasPrefix("Roomy protects") == true, "protected folders are refused before anything happens")
+let protectedOutcome = TrashService.moveToTrash([(path: "/Volumes/mac-a-room-nonexistent-test-disk", title: "disk", size: 0)])
+check(protectedOutcome.first?.error?.hasPrefix("mac-a-room protects") == true, "protected folders are refused before anything happens")
 
 try? fm.removeItem(atPath: fixture)
 print(failures == 0 ? "\nAll checks passed." : "\n\(failures) check(s) failed.")

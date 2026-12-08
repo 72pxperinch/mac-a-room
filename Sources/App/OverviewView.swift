@@ -97,7 +97,7 @@ struct DiskCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } else {
-                Label("Roomy couldn't read this disk's capacity.", systemImage: "internaldrive")
+                Label("mac-a-room couldn't read this disk's capacity.", systemImage: "internaldrive")
                     .foregroundStyle(.secondary)
             }
         }
@@ -134,7 +134,7 @@ struct WelcomeCard: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("See what's filling your Mac")
                         .font(.system(size: 26, weight: .bold))
-                    Text("Roomy measures everything in your home folder, colours it by how safe it is to remove, and moves only what you pick to the Trash.")
+                    Text("mac-a-room measures everything in your home folder, colours it by how safe it is to remove, and moves only what you pick to the Trash.")
                         .font(.title3)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -142,7 +142,7 @@ struct WelcomeCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     CategoryLine(category: .safe, text: "Caches, logs and leftovers that apps rebuild on their own.")
                     CategoryLine(category: .review, text: "Big things only you can judge, like downloads, old backups and virtual machines.")
-                    CategoryLine(category: .keep, text: "Your documents, photos and anything Roomy doesn't recognise.")
+                    CategoryLine(category: .keep, text: "Your documents, photos and anything mac-a-room doesn't recognise.")
                 }
                 HStack(spacing: 12) {
                     Button {
@@ -158,8 +158,8 @@ struct WelcomeCard: View {
                 }
                 Divider()
                 VStack(alignment: .leading, spacing: 8) {
-                    TipRow(icon: "hand.raised", text: "macOS may ask whether Roomy can see your Desktop, Documents, Downloads and data from other apps. Allow it so those folders are counted. Roomy only reads their sizes.")
-                    TipRow(icon: "wifi.slash", text: "Everything happens on this Mac. Roomy never connects to the internet.")
+                    TipRow(icon: "hand.raised", text: "macOS may ask whether mac-a-room can see your Desktop, Documents, Downloads and data from other apps. Allow it so those folders are counted. mac-a-room only reads their sizes.")
+                    TipRow(icon: "wifi.slash", text: "Everything happens on this Mac. mac-a-room never connects to the internet.")
                     TipRow(icon: "arrow.uturn.backward", text: "Nothing is deleted straight away. Items go to the Trash, so you can put them back.")
                 }
             }
@@ -200,7 +200,7 @@ struct ScanningCard: View {
             if !model.progress.currentPath.isEmpty {
                 PathLabel(path: model.progress.currentPath)
             }
-            Text("Roomy only reads sizes. Nothing changes on your Mac while it scans.")
+            Text("mac-a-room only reads sizes. Nothing changes on your Mac while it scans.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -275,7 +275,7 @@ struct FindingsCard: View {
                                 text: "Worth a look. Only you can decide.")
                     FindingTile(category: .keep, title: "Everything else", bytes: rest,
                                 detail: "Not suggested",
-                                text: "Your files and things Roomy doesn't recognise.")
+                                text: "Your files and things mac-a-room doesn't recognise.")
                 }
                 HStack(spacing: 10) {
                     Button {
@@ -373,7 +373,7 @@ struct PermissionCard: View {
     private var title: String {
         let count = model.skipped.count
         if model.hasFullDiskAccess {
-            return "Roomy couldn't read \(Fmt.items(count, "folder"))"
+            return "mac-a-room couldn't read \(Fmt.items(count, "folder"))"
         }
         return count == 1 ? "1 folder is private to macOS" : "\(Fmt.count(count)) folders are private to macOS"
     }
@@ -382,7 +382,7 @@ struct PermissionCard: View {
         if model.hasFullDiskAccess {
             return "They may belong to another user or be in use by the system. Their sizes aren't included above."
         }
-        return "Folders like Mail, Messages and Safari data are protected, so they aren't counted above. Roomy doesn't need them to clean up. To measure everything, turn on Full Disk Access for Roomy in System Settings, then scan again. It's optional."
+        return "Folders like Mail, Messages and Safari data are protected, so they aren't counted above. mac-a-room doesn't need them to clean up. To measure everything, turn on Full Disk Access for mac-a-room in System Settings, then scan again. It's optional."
     }
 }
 

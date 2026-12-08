@@ -11,7 +11,7 @@ struct HistoryView: View {
                     .font(.system(size: 46, weight: .light))
                     .foregroundStyle(.secondary)
                 Text("No clean-ups yet").font(.title2.weight(.semibold))
-                Text("Each time you move things to the Trash, Roomy notes it here so you can see how much space you got back.")
+                Text("Each time you move things to the Trash, mac-a-room notes it here so you can see how much space you got back.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: 400)
@@ -39,7 +39,7 @@ struct HistoryView: View {
                 Button("Clear History", role: .destructive) { model.clearHistory() }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Only Roomy's notes are removed. Nothing on your Mac changes.")
+                Text("Only mac-a-room's notes are removed. Nothing on your Mac changes.")
             }
         }
     }

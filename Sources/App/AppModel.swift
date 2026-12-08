@@ -85,7 +85,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var isTrashing = false
     @Published private(set) var trashSession: TrashSession?
     @Published private(set) var emptyState: EmptyTrashState = .idle
-    /// Bytes Roomy moved to the Trash since the last scan.
+    /// Bytes mac-a-room moved to the Trash since the last scan.
     @Published private(set) var trashAddedBytes: Int64 = 0
     @Published var showResults = false
     @Published var notice: String?
@@ -126,7 +126,7 @@ final class AppModel: ObservableObject {
         groups.filter { !$0.isManual && $0.category == category }.reduce(0) { $0 + $1.items.count }
     }
 
-    /// What Roomy knows about the size of the Trash, or nil if it can't see inside.
+    /// What mac-a-room knows about the size of the Trash, or nil if it can't see inside.
     var trashBytes: (bytes: Int64, exact: Bool)? {
         if let node = trashNode, !node.flags.contains(.unreadable) {
             return (node.size + trashAddedBytes, true)
@@ -206,7 +206,7 @@ final class AppModel: ObservableObject {
             let payload = AppModel.analyze(scanner.run(), home: home)
             Task { @MainActor in self?.finishScan(payload) }
         }
-        thread.name = "Roomy scan"
+        thread.name = "mac-a-room scan"
         thread.stackSize = 16 << 20
         thread.qualityOfService = .userInitiated
         thread.start()
@@ -236,7 +236,7 @@ final class AppModel: ObservableObject {
             return
         }
         if result.root.flags.contains(.unreadable) {
-            phase = .failed("Roomy couldn't open \(Fmt.tilde(result.rootPath)). Check that it still exists and that Roomy is allowed to read it.")
+            phase = .failed("mac-a-room couldn't open \(Fmt.tilde(result.rootPath)). Check that it still exists and that mac-a-room is allowed to read it.")
             return
         }
         apply(payload)
@@ -271,7 +271,7 @@ final class AppModel: ObservableObject {
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
         panel.prompt = "Scan"
-        panel.message = "Choose a folder or disk for Roomy to measure."
+        panel.message = "Choose a folder or disk for mac-a-room to measure."
         panel.directoryURL = URL(fileURLWithPath: NSHomeDirectory())
         if panel.runModal() == .OK, let url = panel.url {
             section = .overview
@@ -345,7 +345,7 @@ final class AppModel: ObservableObject {
     func cleanupStatus(for node: FileNode) -> (canAdd: Bool, reason: String?) {
         if node.isAggregate { return (false, "This block groups many small items. Pick something specific instead.") }
         if node.isRoot { return (false, "This is the folder you scanned. Pick items inside it instead.") }
-        if SafetyGuard.isProtected(node.path) { return (false, "Roomy protects this folder. Pick items inside it instead.") }
+        if SafetyGuard.isProtected(node.path) { return (false, "mac-a-room protects this folder. Pick items inside it instead.") }
         return (true, nil)
     }
 
@@ -501,7 +501,7 @@ final class AppModel: ObservableObject {
                 HistoryStore.save(history)
             }
             if result.failed == 0 {
-                notice = "Put back \(Fmt.items(result.restored, "item")). Roomy is scanning again to refresh the map."
+                notice = "Put back \(Fmt.items(result.restored, "item")). mac-a-room is scanning again to refresh the map."
             } else {
                 notice = "Put back \(Fmt.items(result.restored, "item")). \(Fmt.items(result.failed, "item")) couldn't be put back. Open the Trash in Finder, select them and choose File › Put Back."
             }

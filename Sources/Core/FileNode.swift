@@ -1,6 +1,6 @@
 import Foundation
 
-/// How safe Roomy thinks it is to remove something.
+/// How safe mac-a-room thinks it is to remove something.
 enum Category: Int, CaseIterable, Codable, Comparable {
     case safe = 0
     case review = 1

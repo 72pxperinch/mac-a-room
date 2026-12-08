@@ -147,7 +147,7 @@ enum TreemapBuilder {
     }
 
     /// The category that makes up most of a folder, so a folder full of caches looks
-    /// green on the map even when the folder itself is something Roomy keeps.
+    /// green on the map even when the folder itself is something mac-a-room keeps.
     static func dominantCategory(of node: FileNode) -> Category {
         guard node.isContainer, node.size > 0 else { return node.category }
         let total = Double(node.size)

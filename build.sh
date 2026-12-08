@@ -1,15 +1,16 @@
 #!/bin/bash
-# Builds Roomy.app: a universal (Apple silicon + Intel), ad-hoc signed app
+# Builds mac-a-room.app: a universal (Apple silicon + Intel), ad-hoc signed app
 # for macOS 13 Ventura and later. Needs only Xcode or the Command Line Tools.
 #
-#   ./build.sh             -> dist/Roomy.app
-#   ./build.sh snapshots   -> build/snap/Roomy.app (development build that renders screenshots)
+#   ./build.sh             -> dist/mac-a-room.app
+#   ./build.sh snapshots   -> build/snap/mac-a-room.app (development build that renders screenshots)
 #   ./build.sh test        -> builds and runs the engine tests
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="Roomy"
-BUNDLE_ID="app.roomy.mac"
+APP_NAME="mac-a-room"
+MODULE_NAME="MacARoom"   # Swift needs a name without hyphens
+BUNDLE_ID="app.mac-a-room"
 VERSION="1.0.0"
 BUILD="1"
 MIN_MACOS="13.0"
@@ -60,7 +61,7 @@ release)
     for ARCH in arm64 x86_64; do
         echo "› Compiling for $ARCH"
         xcrun swiftc -O -whole-module-optimization -swift-version 5 -parse-as-library \
-            -target "$ARCH-apple-macos$MIN_MACOS" -sdk "$SDK" -module-name "$APP_NAME" \
+            -target "$ARCH-apple-macos$MIN_MACOS" -sdk "$SDK" -module-name "$MODULE_NAME" \
             "${SOURCES[@]}" -o "build/release/$APP_NAME-$ARCH"
     done
     lipo -create "build/release/$APP_NAME-arm64" "build/release/$APP_NAME-x86_64" -output "build/release/$APP_NAME"
@@ -75,18 +76,18 @@ snapshots)
     ARCH="${SNAP_ARCH:-$(uname -m)}"
     # Same optimisation settings as the release build, so the self-test checks what ships.
     xcrun swiftc -O -whole-module-optimization -swift-version 5 -parse-as-library -D SNAPSHOTS \
-        -target "$ARCH-apple-macos$MIN_MACOS" -sdk "$SDK" -module-name "$APP_NAME" \
+        -target "$ARCH-apple-macos$MIN_MACOS" -sdk "$SDK" -module-name "$MODULE_NAME" \
         "${SOURCES[@]}" -o "build/snap/$APP_NAME-bin"
     bundle "build/snap/$APP_NAME-bin" "build/snap/$APP_NAME.app" "Add :LSUIElement bool true"
     echo "› Built build/snap/$APP_NAME.app"
     ;;
 test)
     mkdir -p build
-    xcrun swiftc -O -swift-version 5 Sources/Core/*.swift Tests/main.swift -o build/roomy-tests
+    xcrun swiftc -O -swift-version 5 Sources/Core/*.swift Tests/main.swift -o build/mac-a-room-tests
     FIXTURES="${2:-build/test-fixtures}"
     mkdir -p "$FIXTURES"
     # The scanner reports real absolute paths, so the tests need one too.
-    build/roomy-tests "$(cd "$FIXTURES" && pwd -P)"
+    build/mac-a-room-tests "$(cd "$FIXTURES" && pwd -P)"
     ;;
 *)
     echo "usage: ./build.sh [release|snapshots|test]" >&2

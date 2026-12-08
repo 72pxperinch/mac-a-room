@@ -9,7 +9,7 @@ struct CleanupView: View {
             ScanningPlaceholder()
         } else if model.root == nil {
             NeedsScanView(title: "No suggestions yet",
-                          message: "Scan your home folder and Roomy will list caches, leftovers and big downloads you can remove.")
+                          message: "Scan your home folder and mac-a-room will list caches, leftovers and big downloads you can remove.")
         } else {
             VStack(spacing: 0) {
                 ScrollView {
@@ -46,7 +46,7 @@ struct CleanupView: View {
             if safeGroups.isEmpty && reviewGroups.isEmpty && manualGroup == nil {
                 Card {
                     Label("Nothing to suggest", systemImage: "checkmark.seal").font(.headline)
-                    Text("Roomy didn't find caches or leftovers worth removing. Open the map to look for big things yourself, then right-click to add them here.")
+                    Text("mac-a-room didn't find caches or leftovers worth removing. Open the map to look for big things yourself, then right-click to add them here.")
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     Button("Open the Map") { model.section = .explore }
@@ -377,14 +377,14 @@ struct TrashCard: View {
     private var description: String {
         let base = "Things in the Trash still use space until you empty it."
         guard let trash = model.trashBytes else {
-            return base + " Roomy can't see inside the Trash without Full Disk Access, but emptying it still works."
+            return base + " mac-a-room can't see inside the Trash without Full Disk Access, but emptying it still works."
         }
         if trash.bytes == 0 { return "The Trash is empty." }
         return base + (trash.exact ? " It holds about \(Fmt.bytes(trash.bytes))." : " It holds at least \(Fmt.bytes(trash.bytes)).")
     }
 }
 
-/// What happened the last time Roomy emptied the Trash.
+/// What happened the last time mac-a-room emptied the Trash.
 struct EmptyTrashStatus: View {
     @EnvironmentObject private var model: AppModel
 
@@ -404,10 +404,10 @@ struct EmptyTrashStatus: View {
                 .foregroundStyle(Theme.color(.safe))
         case .notAllowed:
             VStack(alignment: .leading, spacing: 6) {
-                Label("macOS didn't let Roomy ask Finder to empty the Trash.", systemImage: "hand.raised.fill")
+                Label("macOS didn't let mac-a-room ask Finder to empty the Trash.", systemImage: "hand.raised.fill")
                     .font(.callout.weight(.medium))
                     .foregroundStyle(Theme.color(.review))
-                Text("Turn on Finder for Roomy in System Settings › Privacy & Security › Automation, or empty the Trash from the Dock.")
+                Text("Turn on Finder for mac-a-room in System Settings › Privacy & Security › Automation, or empty the Trash from the Dock.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

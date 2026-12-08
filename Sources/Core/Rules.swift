@@ -51,9 +51,9 @@ struct GroupInfo {
     let icon: String
 }
 
-/// Everything Roomy knows about common folders on a Mac. Works fully offline.
+/// Everything mac-a-room knows about common folders on a Mac. Works fully offline.
 enum RuleBook {
-    private static let yours = "Roomy never suggests removing your own files, but you can add items yourself after checking them."
+    private static let yours = "mac-a-room never suggests removing your own files, but you can add items yourself after checking them."
     private static let xcode = ["com.apple.dt.xcode"]
 
     static let all: [Rule] = yourFiles + library + systemCaches + caches + developer + nameRules + [leftover]
@@ -85,7 +85,7 @@ enum RuleBook {
              icon: "app"),
         Rule(id: "downloads", matcher: .path("Downloads"), category: .review, title: "Downloads",
              reason: "Files you downloaded from the web, Mail or Messages.",
-             consequence: "Roomy lists the large items inside so you can decide one at a time.",
+             consequence: "mac-a-room lists the large items inside so you can decide one at a time.",
              icon: "arrow.down.circle"),
         Rule(id: "downloads-item", matcher: .path("Downloads/*"), category: .review, title: "Downloaded item",
              reason: "Something you downloaded. Installers (.dmg, .pkg, .zip) usually aren't needed once the app is installed.",
@@ -101,7 +101,7 @@ enum RuleBook {
     private static let library: [Rule] = [
         Rule(id: "library", matcher: .path("Library"), category: .keep, title: "Library",
              reason: "Settings, data and caches that macOS and your apps rely on.",
-             consequence: "Removing the whole Library would break apps. Roomy suggests specific caches inside it instead.",
+             consequence: "Removing the whole Library would break apps. mac-a-room suggests specific caches inside it instead.",
              icon: "building.columns"),
         Rule(id: "app-support", matcher: .path("Library/Application Support"), category: .keep, title: "Application Support",
              reason: "Settings, databases and downloads that apps need to work.",
@@ -111,7 +111,7 @@ enum RuleBook {
              consequence: "Removing a container resets that app and deletes what it stored.", icon: "shippingbox"),
         Rule(id: "container", matcher: .path("Library/Containers/*"), category: .keep, title: "App data",
              reason: "Everything one sandboxed app has stored: settings, documents and caches.",
-             consequence: "Removing it resets the app and deletes what it stored. Roomy only suggests the caches inside.",
+             consequence: "Removing it resets the app and deletes what it stored. mac-a-room only suggests the caches inside.",
              member: .app(2), icon: "shippingbox"),
         Rule(id: "group-containers", matcher: .path("Library/Group Containers"), category: .keep, title: "Shared app data",
              reason: "Data that a family of apps (like Office or WhatsApp) share.",
@@ -139,13 +139,13 @@ enum RuleBook {
              tip: "Use the app's “online-only” option to free space instead.", icon: "cloud"),
         Rule(id: "developer", matcher: .path("Library/Developer"), category: .keep, title: "Developer data",
              reason: "Data for Xcode and other developer tools.",
-             consequence: "Roomy suggests the parts inside that are safe to clear.", icon: "hammer"),
+             consequence: "mac-a-room suggests the parts inside that are safe to clear.", icon: "hammer"),
         Rule(id: "caches", matcher: .path("Library/Caches"), category: .safe, title: "App caches",
              reason: "Temporary files apps keep so they open and load faster.",
-             consequence: "Roomy suggests the caches inside one by one instead of the whole folder.", icon: "archivebox"),
+             consequence: "mac-a-room suggests the caches inside one by one instead of the whole folder.", icon: "archivebox"),
         Rule(id: "logs", matcher: .path("Library/Logs"), category: .safe, title: "Logs",
              reason: "Activity and crash records written by apps and macOS.",
-             consequence: "Roomy suggests the logs inside one by one.", icon: "doc.text")
+             consequence: "mac-a-room suggests the logs inside one by one.", icon: "doc.text")
     ]
 
     // MARK: Caches macOS needs for iCloud and accounts (left alone)
@@ -156,7 +156,7 @@ enum RuleBook {
     ].map { name in
         Rule(id: "system-cache-\(name)", matcher: .path("Library/Caches/\(name)"), category: .keep,
              title: "System cache", reason: "A cache macOS uses for iCloud, accounts or Home.",
-             consequence: "Removing it can make iCloud sync everything again, so Roomy leaves it alone.",
+             consequence: "Removing it can make iCloud sync everything again, so mac-a-room leaves it alone.",
              icon: "gearshape")
     }
 
@@ -391,7 +391,7 @@ enum RuleBook {
 
     private static let leftover = Rule(
         id: "leftover", matcher: .leftoverContainer, category: .review, title: "Data from a deleted app",
-        reason: "This app data belongs to an app Roomy couldn't find on your Mac.",
+        reason: "This app data belongs to an app mac-a-room couldn't find on your Mac.",
         consequence: "If you reinstall the app later, it starts fresh without its old settings and data.",
         suggest: true, minSize: 20_000_000, group: "leftovers", member: .app(2), icon: "app.dashed")
 
@@ -457,7 +457,7 @@ enum RuleBook {
             consequence: "Recreate them with “python3 -m venv .venv” and reinstall the requirements.",
             icon: "terminal"),
         "leftovers": GroupInfo(title: "Data from apps you've deleted",
-            reason: "App data that belongs to apps Roomy couldn't find on your Mac.",
+            reason: "App data that belongs to apps mac-a-room couldn't find on your Mac.",
             consequence: "If you reinstall one of these apps, it starts fresh without its old settings and data.",
             icon: "app.dashed")
     ]
