@@ -1,0 +1,6 @@
+# Build outputs: recreate them with ./build.sh
+/build/
+/dist/
+
+# macOS
+.DS_Store

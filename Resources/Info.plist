@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>__APP_NAME__</string>
+	<key>CFBundleExecutable</key>
+	<string>__APP_NAME__</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>__BUNDLE_ID__</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>__APP_NAME__</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>__MIN_MACOS__</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Free to share. Works offline.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>__APP_NAME__ asks Finder to empty the Trash, and only when you click Empty Trash.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>__APP_NAME__ measures the size of your Desktop folder so it can show what is taking up space. It only reads sizes.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>__APP_NAME__ measures the size of your Documents folder so it can show what is taking up space. It only reads sizes.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>__APP_NAME__ measures the size of your Downloads folder so it can show big downloads you may not need.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>__APP_NAME__ measures the folders you choose on external drives.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>__APP_NAME__ measures the folders you choose on network drives.</string>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>__APP_NAME__ measures the size of cloud folders without downloading them.</string>
+</dict>
+</plist>
